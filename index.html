@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Life of a Computer Scientist</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505;
+      --fg: #e5e5e5;
+      --muted: #8a8a8a;
+      --accent: #00ff9c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'JetBrains Mono', monospace;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .background {
+      position: fixed;
+      inset: 0;
+      background-image: url('tech-background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: scale(1.1); /* prevents edge cutoffs after blur */
+      filter: blur(6px) brightness(0.18) saturate(0.8);
+      z-index: -3;
+    }
+
+    /* dark overlay to anchor content */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(0,0,0,0.4), rgba(0,0,0,0.85));
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      background-image: url('TLOACS.jpg');
+      opacity: 0.05;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .date {
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      margin-bottom: 1rem;
+    }
+
+    .title {
+      font-size: 1.5rem;
+      margin-bottom: 3rem;
+      opacity: 0.9;
+    }
+
+    .terminal {
+      border-left: 2px solid var(--accent);
+      padding-left: 1.5rem;
+      min-height: 240px;
+    }
+
+    .line {
+      opacity: 0;
+      white-space: pre-wrap;
+      line-height: 1.8;
+    }
+
+    .archive {
+      margin-top: 4rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .archive span {
+      margin-right: 1.5rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="background"></div>
+  <div class="grain"></div>
+
+  <main class="container">
+    <div class="date">1 · 29 · 26</div>
+    <div class="title">The Life of a Computer Scientist</div>
+
+    <section class="terminal" id="terminal">
+      <div class="line">Today, you woke up in a world already running on code.</div>
+      <div class="line">You didn’t write it.</div>
+      <div class="line">But you live inside it.</div>
+      <br />
+      <div class="line">In 1843, Ada Lovelace imagined something radical.</div>
+      <div class="line">Not faster math.</div>
+      <div class="line">Not better machines.</div>
+      <br />
+      <div class="line">She imagined instructions carrying thought.</div>
+      <br />
+      <div class="line">If today feels early —</div>
+      <div class="line">you are exactly where this life begins.</div>
+    </section>
+
+        <div class="about">
+      <p style="color: var(--muted); font-size: 0.85rem; line-height: 1.7; margin-top: 3rem; max-width: 520px;">
+        A quiet daily drop about living, thinking, and growing inside systems we didn’t build —
+        but choose to understand.
+      </p>
+      <p style="color: var(--muted); font-size: 0.75rem; opacity: 0.6; margin-top: 1rem;">
+        Created by MEZUWO
+      </p>
+    </div>
+
+    <div class="archive">
+      Archive: <span>1·28·26</span><span>1·27·26</span><span>1·26·26</span>
+    </div>
+  </main>
+
+  <audio id="typeSound" src="typing.mp3" preload="auto"></audio>
+
+  <script>
+    const lines = document.querySelectorAll('.line');
+    const sound = document.getElementById('typeSound');
+    let i = 0;
+
+    function typeLine() {
+      if (i >= lines.length) return;
+      lines[i].style.opacity = 1;
+      sound.currentTime = 0;
+      sound.play();
+      i++;
+      setTimeout(typeLine, 500);
+    }
+
+    window.onload = typeLine;
+  </script>
+
+</body>
+</html>
